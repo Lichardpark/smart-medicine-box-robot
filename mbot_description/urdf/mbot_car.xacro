@@ -1,0 +1,275 @@
+<?xml version="1.0" ?>
+<robot name="mbot_car" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<!-- /////////////////////////////////////    COLOR    ///////////////////////////////////////////// -->
+    <material name="Black">
+        <color rgba="0 0 0 1"/>
+    </material>
+    <material name="White">
+        <color rgba="1 1 1 0.95"/>
+    </material>
+    <material name="Blue">
+        <color rgba="0 0 1 1"/>
+    </material>
+    <material name="Yellow">
+        <color rgba="1 0.4 0 1"/>
+    </material>
+
+<!-- /////////////////////////////////////    BASE    ///////////////////////////////////////////// -->
+    <link name="base_link">
+        <visual>
+            <origin xyz=" 0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.60 0.40 0.30"/>
+            </geometry>
+            <material name="Yellow"/>
+        </visual>
+
+        <collision>
+			<geometry>
+       				<box size="0.60 0.40 0.30"/>
+			</geometry>
+		</collision>
+
+        <inertial>
+            <mass value= "5" />
+            <inertia ixx="0.13" ixy="0.0" 
+                        ixz="0.0"
+                        iyy="0.21" iyz="0.0"
+                        izz="0.13" />
+            </inertial>
+    </link>
+
+<!-- /////////////////////////////////////    WHEEL FRONT    ///////////////////////////////////////////// -->
+
+    <link name="left_front_wheel_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5707 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length = "0.025"/>
+            </geometry>
+            <material name="White"/>
+        </visual>
+
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5707 0 0" />
+			<geometry>
+       			<cylinder radius="0.06" length = "0.025"/>
+			</geometry>
+		</collision>
+
+        <inertial>
+            <mass value= "0.5" />
+            <inertia ixx="9.4792E-5" ixy="0.0" 
+                        ixz="0.0"
+                        iyy="1.5625E-4" iyz="0.0"
+                        izz="9.4792E-5" />
+            </inertial>
+    </link>
+
+    <joint name="left_front_wheel_joint" type="continuous">
+        <origin xyz="0.15 0.20 -0.15" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="left_front_wheel_link"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <link name="right_front_wheel_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5707 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length = "0.025"/>
+            </geometry>
+            <material name="White"/>
+        </visual>
+
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5707 0 0" />
+			<geometry>
+       			<cylinder radius="0.06" length = "0.025"/>
+			</geometry>
+		</collision>
+
+        <inertial>
+            <mass value= "0.5" />
+            <inertia ixx="9.4792E-5" ixy="0.0" 
+                        ixz="0.0"
+                        iyy="1.5625E-4" iyz="0.0"
+                        izz="9.4792E-5" />
+        </inertial>
+    </link>
+
+    <joint name="right_front_wheel_joint" type="continuous">
+        <origin xyz="0.15 -0.20 -0.15" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="right_front_wheel_link"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <!-- /////////////////////////////////////    WHEEL BEHIND    ///////////////////////////////////////////// -->
+
+    <link name="left_behind_wheel_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5707 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length = "0.025"/>
+            </geometry>
+            <material name="White"/>
+        </visual>
+
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5707 0 0" />
+			<geometry>
+       			<cylinder radius="0.06" length = "0.025"/>
+			</geometry>
+		</collision>
+
+        <inertial>
+            <mass value= "0.5" />
+            <inertia ixx="9.4792E-5" ixy="0.0" 
+                        ixz="0.0"
+                        iyy="1.5625E-4" iyz="0.0"
+                        izz="9.4792E-5" />
+        </inertial>
+    </link>
+
+    <joint name="left_behind_wheel_joint" type="continuous">
+        <origin xyz="-0.15 0.20 -0.15" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="left_behind_wheel_link"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <link name="right_behind_wheel_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5707 0 0" />
+            <geometry>
+                <cylinder radius="0.06" length = "0.025"/>
+            </geometry>
+            <material name="White"/>
+        </visual>
+
+         <collision>
+            <origin xyz="0 0 0" rpy="1.5707 0 0" />
+			<geometry>
+       			<cylinder radius="0.06" length = "0.025"/>
+			</geometry>
+		</collision>
+
+        <inertial>
+            <mass value= "0.5" />
+            <inertia ixx="9.4792E-5" ixy="0.0" 
+                        ixz="0.0"
+                        iyy="1.5625E-4" iyz="0.0"
+                        izz="9.4792E-5" />
+        </inertial>
+    </link>
+
+    <joint name="right_behind_wheel_joint" type="continuous">
+        <origin xyz="-0.15 -0.20 -0.15" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="right_behind_wheel_link"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <!--link and joint-->
+
+    <!--add transmission-->
+
+    <transmission name="left_front_wheel_joint_trans">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="left_front_wheel_joint" >
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="left_front_wheel_joint_motor">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+            <mechanicalReduction>1</mechanicalReduction>
+        </actuator>
+    </transmission>
+
+    <transmission name="right_front_wheel_joint_trans">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="right_front_wheel_joint" >
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="right_front_wheel_joint_motor">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+            <mechanicalReduction>1</mechanicalReduction>
+        </actuator>
+    </transmission>
+
+     <transmission name="left_behind_wheel_joint_trans">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="left_behind_wheel_joint" >
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="left_behind_wheel_joint_motor">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+            <mechanicalReduction>1</mechanicalReduction>
+        </actuator>
+    </transmission>
+
+    <transmission name="right_behind_wheel_joint_trans">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="right_behind_wheel_joint" >
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="right_behind_wheel_joint_motor">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+            <mechanicalReduction>1</mechanicalReduction>
+        </actuator>
+    </transmission>
+
+  <!-- Drive controller -->
+    <!-- <gazebo>
+        <plugin name="skid_steer_drive_controller" filename="libgazebo_ros_skid_steer_drive.so">
+            <alwaysOn>true</alwaysOn>
+            <updateRate>100.0</updateRate>
+            <robotNamespace>/</robotNamespace>
+            <leftFrontJoint>left_front_wheel_joint</leftFrontJoint>
+            <rightFrontJoint>right_front_wheel_joint</rightFrontJoint>
+            <leftRearJoint>left_behind_wheel_joint</leftRearJoint>
+            <rightRearJoint>right_behind_wheel_joint</rightRearJoint>
+            <wheelSeparation>0.40</wheelSeparation>
+            <wheelDiameter>0.12</wheelDiameter>
+            <torque>2</torque>
+            <commandTopic>cmd_vel</commandTopic>
+            <odometryTopic>odom</odometryTopic>
+            <odometryFrame>odom</odometryFrame>
+            <robotBaseFrame>base_link</robotBaseFrame>
+            <broadcastTF>1</broadcastTF>
+        </plugin>
+    </gazebo> -->
+
+    <gazebo>
+      <plugin name="mbot_drive_controller" filename="libgazebo_ros_planar_move.so">
+          <commandTopic>cmd_vel</commandTopic>
+          <odometryTopic>odom</odometryTopic>
+          <odometryFrame>odom</odometryFrame>
+          <odometryRate>50</odometryRate>
+          <robotBaseFrame>base_link</robotBaseFrame>
+      </plugin>
+    </gazebo>
+
+    <!--color-->
+    <gazebo reference="base_link">
+        <material>Gazebo/Red</material>
+    </gazebo>
+
+    <gazebo reference="left_front_wheel_link">
+        <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <gazebo reference="right_front_wheel_link">
+        <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <gazebo reference="left_behind_wheel_link">
+        <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <gazebo reference="right_behind_wheel_link">
+        <material>Gazebo/Grey</material>
+    </gazebo>
+
+</robot>

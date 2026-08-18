@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<robot name="mbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+	<xacro:include filename="$(find mbot_description)/urdf/mbot_car.xacro" />
+	<xacro:include filename="$(find mbot_description)/urdf/mbot_rplidar.xacro" />
+	<xacro:include filename="$(find mbot_description)/urdf/mbot_camera.xacro" />
+
+	<joint name="rplidar_joint" type="fixed">
+		<origin xyz="0.1 0 0.18" rpy="0 0 0" />
+		<parent link="base_link"/>
+		<child link="laser_link"/>
+	</joint>
+
+    <joint name="camera_joint" type="fixed">
+		<origin xyz="0.30 0 0.035" rpy="0 0 0" />
+		<parent link="base_link"/>
+		<child link="camera_link"/>
+	</joint>
+
+</robot>
